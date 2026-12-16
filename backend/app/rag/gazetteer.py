@@ -60,7 +60,7 @@ BANKING_TERMS = {
     "সঞ্চয়ী": "savings account", "সেভিংস": "savings account", "চলতি": "current account", "কারেন্ট": "current account",
     "মেয়াদি আমানত": "fixed deposit FDR", "এফডিআর": "fixed deposit FDR", "ডিপিএস": "recurring deposit scheme",
     "স্কুল ব্যাংকিং": "school banking account", "ন্যানো": "nano loan", "পার্সোনাল লোন": "personal loan",
-    "ব্যক্তিগত ঋণ": "personal loan", "কাগজপত্র": "required documents", "সর্বনিম্ন": "minimum", "সর্বোচ্চ": "maximum",
+    "ব্যক্তিগত ঋণ": "personal loan", "কাগজ": "required documents", "সর্বনিম্ন": "minimum", "সর্বোচ্চ": "maximum",
     "সুদ": "interest rate", "মুনাফা": "profit rate", "যোগ্যতা": "eligibility", "মেয়াদ": "tenure", "কিস্তি": "installment",
     "জমা": "deposit", "রেমিট্যান্স": "remittance", "লকার": "locker", "ডেবিট কার্ড": "debit card",
     "ক্রেডিট কার্ড": "credit card",

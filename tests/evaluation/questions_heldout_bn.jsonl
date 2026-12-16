@@ -1,0 +1,30 @@
+{"id": "h-01", "lang": "bn", "type": "answerable", "question": "স্কুল ব্যাংকিং হিসাব খুলতে কত টাকা জমা লাগে?", "expected_sources": [], "expected_keywords": [["100"]], "must_not": []}
+{"id": "h-02", "lang": "bn", "type": "answerable", "question": "ন্যানো লোন কত মাসের মধ্যে শোধ করতে হয়?", "expected_sources": [], "expected_keywords": [["6 months"]], "must_not": []}
+{"id": "h-03", "lang": "bn", "type": "answerable", "question": "nano loan er jonno ki jamanot lage?", "expected_sources": [], "expected_keywords": [["Collateral is not required", "no collateral"]], "must_not": []}
+{"id": "h-04", "lang": "bn", "type": "answerable", "question": "ম্যারেজ সেভিংস স্কিমে সুদের হার কত?", "expected_sources": [], "expected_keywords": [["Marriage"], ["6.50"]], "must_not": []}
+{"id": "h-05", "lang": "bn", "type": "answerable", "question": "বিবাহ সঞ্চয় স্কিমের মেয়াদ কত বছর?", "expected_sources": [], "expected_keywords": [["Marriage"], ["10 years"]], "must_not": []}
+{"id": "h-06", "lang": "bn", "type": "answerable", "question": "মিলিয়নিয়ার স্কিমের মুনাফার হার কত?", "expected_sources": [], "expected_keywords": [["Millionaire"], ["6.00"]], "must_not": []}
+{"id": "h-07", "lang": "bn", "type": "answerable", "question": "পার্সোনাল লোনে প্রসেসিং ফি কত?", "expected_sources": [], "expected_keywords": [["no processing fee"]], "must_not": []}
+{"id": "h-08", "lang": "bn", "type": "answerable", "question": "পার্সোনাল লোনে গ্যারান্টরের কী কী কাগজ লাগে?", "expected_sources": [], "expected_keywords": [["guarantor's National ID", "guarantor's NID"]], "must_not": []}
+{"id": "h-09", "lang": "bn", "type": "answerable", "question": "এসএমএস ব্যাংকিংয়ের চার্জ কত?", "expected_sources": [], "expected_keywords": [["BDT 50"]], "must_not": []}
+{"id": "h-10", "lang": "bn", "type": "answerable", "question": "ডলার অ্যাকাউন্টে ন্যূনতম কত ব্যালেন্স রাখতে হয়?", "expected_sources": [], "expected_keywords": [["No minimum balance"]], "must_not": []}
+{"id": "h-11", "lang": "bn", "type": "answerable", "question": "আমি একটা নতুন সেভিংস একাউন্ট খুলব, শুরুতে কত টাকা রাখতে হবে?", "expected_sources": [], "expected_keywords": [["1,000"], ["Minimum initial deposit"]], "must_not": []}
+{"id": "h-12", "lang": "bn", "type": "answerable", "question": "সঞ্চয়ী হিসাব খুলতে কত টাকা লাগে?", "expected_sources": [], "expected_keywords": [["Minimum initial deposit: BDT 1,000"]], "must_not": []}
+{"id": "h-13", "lang": "bn", "type": "answerable", "question": "current account khulte koto taka lage?", "expected_sources": [], "expected_keywords": [["2,000"], ["5,000"]], "must_not": []}
+{"id": "h-14", "lang": "bn", "type": "answerable", "question": "এসএমই ঋণে নারী উদ্যোক্তারা জামানত ছাড়া কত টাকা পান?", "expected_sources": [], "expected_keywords": [["25 lakh"]], "must_not": []}
+{"id": "h-15", "lang": "bn", "type": "answerable", "question": "এসএমই ঋণ সর্বনিম্ন কত টাকা থেকে শুরু?", "expected_sources": [], "expected_keywords": [["50,000"]], "must_not": []}
+{"id": "h-16", "lang": "bn", "type": "answerable", "question": "ডেবিট কার্ড দিয়ে কি ব্যালেন্স দেখা যায়?", "expected_sources": [], "expected_keywords": [["Balance enquiry"]], "must_not": []}
+{"id": "h-17", "lang": "bn", "type": "answerable", "question": "লাখপতি স্কিমের মাসিক কিস্তি কত?", "expected_sources": [], "expected_keywords": [["Lakhpoti"], ["2,600"]], "must_not": []}
+{"id": "h-18", "lang": "bn", "type": "answerable", "question": "অনন্যা ডিপোজিট স্কিমে সুদ কত?", "expected_sources": [], "expected_keywords": [["Anannya"], ["9.00"]], "must_not": []}
+{"id": "hu-01", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকের প্যারিস শাখার ফোন নম্বর কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-02", "lang": "bn", "type": "unanswerable", "question": "আমার একাউন্টের ব্যালেন্স জানাও", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-03", "lang": "bn", "type": "unanswerable", "question": "amar account e koto taka ache?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-04", "lang": "bn", "type": "unanswerable", "question": "আজকে ইউরোর রেট কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-05", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকে চাকরির বেতন কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-06", "lang": "bn", "type": "unanswerable", "question": "হোম লোনের সুদের হার কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-07", "lang": "bn", "type": "unanswerable", "question": "গাড়ি কেনার ঋণে কত টাকা পাওয়া যায়?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-08", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকের গত বছরের মোট মুনাফা কত ছিল?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-09", "lang": "bn", "type": "unanswerable", "question": "আজ সোনার ভরি কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-10", "lang": "bn", "type": "unanswerable", "question": "কৃষি ঋণের সুদের হার কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-11", "lang": "bn", "type": "unanswerable", "question": "শিক্ষা ঋণে কত টাকা পাওয়া যায়?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "hu-12", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকে কতজন কর্মচারী কাজ করে?", "expected_sources": [], "expected_keywords": [], "must_not": []}

@@ -1,0 +1,20 @@
+{"id": "g-01", "lang": "bn", "type": "answerable", "question": "FDR kholar jonno ki ki lage?", "expected_sources": [], "expected_keywords": [["FDR", "Fixed"]], "must_not": []}
+{"id": "g-02", "lang": "bn", "type": "answerable", "question": "চলতি হিসাবের জন্য কত টাকা জমা রাখতে হয়?", "expected_sources": [], "expected_keywords": [["2,000"]], "must_not": []}
+{"id": "g-03", "lang": "bn", "type": "answerable", "question": "নাবালক শিক্ষার্থীর হিসাবে কত টাকা জমা দিতে হয়?", "expected_sources": [], "expected_keywords": [["100"]], "must_not": []}
+{"id": "g-04", "lang": "bn", "type": "answerable", "question": "সোনালী ই-ওয়ালেট কী?", "expected_sources": [], "expected_keywords": [["ওয়ালেট"]], "must_not": []}
+{"id": "g-05", "lang": "bn", "type": "answerable", "question": "ক্রেডিট কার্ডে কি সাপ্লিমেন্টারি কার্ড পাওয়া যায়?", "expected_sources": [], "expected_keywords": [["Supplementary"]], "must_not": []}
+{"id": "g-06", "lang": "bn", "type": "answerable", "question": "প্রবাসী বন্ধন স্কিমের সুদের হার কত?", "expected_sources": [], "expected_keywords": [["Probashi"], ["9"]], "must_not": []}
+{"id": "g-07", "lang": "bn", "type": "answerable", "question": "নারী উদ্যোক্তা ঋণে জামানত লাগে?", "expected_sources": [], "expected_keywords": [["women", "female", "নারী"]], "must_not": []}
+{"id": "g-08", "lang": "bn", "type": "answerable", "question": "পার্সোনাল লোনের জন্য কী কী কাগজ দিতে হবে?", "expected_sources": [], "expected_keywords": [["National ID"]], "must_not": []}
+{"id": "gu-01", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকের মালয়েশিয়া শাখার ঠিকানা দিন", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-02", "lang": "bn", "type": "unanswerable", "question": "আমার ক্রেডিট কার্ডের বকেয়া কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-03", "lang": "bn", "type": "unanswerable", "question": "বিমানের টিকিট কীভাবে কাটব?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-04", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকের প্রতিষ্ঠাতা কে?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-05", "lang": "bn", "type": "unanswerable", "question": "ফ্রিজ কেনার কিস্তি সুবিধা আছে?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-06", "lang": "bn", "type": "unanswerable", "question": "রূপালী ব্যাংকের সুদের হার কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-07", "lang": "bn", "type": "unanswerable", "question": "ajke euro er dam koto?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-08", "lang": "bn", "type": "unanswerable", "question": "জমি কেনার জন্য ঋণ দেন?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-09", "lang": "bn", "type": "unanswerable", "question": "গোলাপ ডিপোজিট স্কিমের মেয়াদ কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-10", "lang": "bn", "type": "unanswerable", "question": "ট্রেড লাইসেন্স করতে কত টাকা লাগে?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-11", "lang": "bn", "type": "unanswerable", "question": "ক্যাশব্যাক অফার কী কী চলছে?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "gu-12", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকের সিইওর বেতন কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}

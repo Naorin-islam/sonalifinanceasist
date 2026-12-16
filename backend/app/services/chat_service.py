@@ -23,6 +23,7 @@ from ..rag import prompts
 from ..rag.banglish import is_banglish, to_bangla
 from ..rag.classifier import CATEGORY_FOR_INTENT, classify
 from ..rag.context import Source, build_context
+from ..rag.evidence import analyse, choose, covers, rows_only
 from ..rag.gazetteer import english_terms
 from ..rag.directory import direct_answer, format_records, lookup
 from ..rag.retriever import Retriever
@@ -124,6 +125,9 @@ class ChatService:
             return ChatAnswer(prefix + prompts.GREETING[lang], lang, intent, flags=flags), None
         if intent == "identity":
             return ChatAnswer(prefix + prompts.IDENTITY[lang], lang, intent, flags=flags), None
+        if intent in ("personal", "live_rate"):
+            text = prompts.PERSONAL if intent == "personal" else prompts.LIVE_RATE
+            return ChatAnswer(prefix + text[lang], lang, intent, refused=True, flags=flags), None
         if intent == "out_of_scope":
             return ChatAnswer(prefix + prompts.OUT_OF_SCOPE[lang], lang, intent, refused=True, flags=flags), None
 
@@ -151,9 +155,9 @@ class ChatService:
 
         category = CATEGORY_FOR_INTENT.get(intent)
         try:
-            # quoting needs the exact section, so search with the English wording of the Bangla terms as well
-            en_terms = english_terms(sc.text) if lang in self.s.extractive_languages else ""
-            res = await self.retriever.retrieve(db, f"{en_terms} {sc.text}" if en_terms else sc.text, category)
+            if lang in self.s.extractive_languages:
+                return await self._quote(db, sc.text, lang, intent, prefix, flags), None
+            res = await self.retriever.retrieve(db, sc.text, category)
         except LLMUnavailable:
             return ChatAnswer(prompts.SERVICE_UNAVAILABLE[lang], lang, intent, refused=True,
                               flags={**flags, "unavailable": True}), None
@@ -169,21 +173,38 @@ class ChatService:
             metrics.REFUSALS.labels("no_context").inc()
             return ChatAnswer(prefix + prompts.UNAVAILABLE[lang], lang, intent, refused=True, flags=flags,
                               timings=timings), None
-        if lang in self.s.extractive_languages:
-            # a quote must match the meaning of the question: keyword overlap alone misleads across languages
-            best = max(res.candidates, key=lambda c: c.dense_score, default=None)
-            top = build_context([{"title": best.title, "source_url": best.source_url, "category": best.category,
-                                  "text": best.text, "last_verified_at": best.last_verified_at,
-                                  "document_id": best.document_id, "publication_date": best.publication_date}],
-                                self.s.context_token_budget)[1][0] if best else sources[0]
-            quote = format_quote(top.text, en_terms)
-            lv = _last_verified([top])
-            return ChatAnswer(f"{prefix}{prompts.EXTRACT_INTRO[lang]} [1]\n\n**{top.title}**\n\n{quote}{_footer(lang, lv)}",
-                              lang, intent, [top.citation()], lv, flags=flags, timings=timings), None
         state = {"lang": lang, "intent": intent, "question": sc.text, "ctx": ctx, "sources": sources, "flags": flags,
                  "prefix": prefix, "timings": timings, "cache_key": ckey if version >= 0 and not sc.masked else None,
                  "t0": t0, "reranked": res.reranked}
         return None, state
+
+    async def _quote(self, db: AsyncSession, question: str, lang: str, intent: str, prefix: str, flags: dict) -> ChatAnswer:
+        """Answer without the LLM: quote the passage that covers the question, or say that there is none."""
+        need = analyse(question)
+        terms = english_terms(question)
+        # every category is searched: the check below, not the guessed topic, decides what may be quoted
+        res = await self.retriever.retrieve(db, f"{need.search} {terms} {question}".strip(), None, wide=True)
+        metrics.RETRIEVAL_SECONDS.observe(res.timings["retrieval_ms"] / 1000)
+        directory = intent in ("atm", "branch")
+        # directory entries say nothing about products, and without a place name they are just a random branch
+        pool = [c for c in res.candidates if c.category not in ("atm", "branch") or any(s.row or s.search == "Head Office" for s in need.subjects)
+                or not need.subjects]
+        unplaced = directory and not need.subjects
+        best = None if unplaced else choose(need, pool, self.s.dense_min_score, self.s.quote_min_score)
+        if best is None:
+            metrics.REFUSALS.labels("no_context").inc()
+            text = prompts.ASK_PLACE if unplaced else prompts.UNAVAILABLE
+            return ChatAnswer(prefix + text[lang], lang, intent, refused=True, flags=flags, timings=res.timings)
+        item = {"title": best.title, "source_url": best.source_url, "category": best.category,
+                "text": rows_only(need, best.text), "last_verified_at": best.last_verified_at,
+                "document_id": best.document_id, "publication_date": best.publication_date}
+        src = build_context([item], self.s.context_token_budget)[1][0]
+        lv = _last_verified([src])
+        quote = format_quote(src.text, terms)
+        if not covers(need, quote):  # starting at a heading cut off the fact that was asked for
+            quote = format_quote(src.text)
+        return ChatAnswer(f"{prefix}{prompts.EXTRACT_INTRO[lang]} [1]\n\n**{src.title}**\n\n{quote}{_footer(lang, lv)}",
+                          lang, intent, [src.citation()], lv, flags=flags, timings=res.timings)
 
     def _user_prompt(self, st) -> str:
         return prompts.USER_TEMPLATE.format(sources=st["ctx"], question=st["question"],

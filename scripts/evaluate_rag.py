@@ -57,6 +57,8 @@ async def run_one(svc, q: dict) -> dict:
         retrieved, ctx = [], ""
         if early:
             ans = early
+            # answered without the LLM (directory entry or quoted source): the cited source is what was retrieved
+            retrieved = [c.get("url") for c in ans.citations]
         else:
             retrieved = [s.url for s in st["sources"]]
             ctx = st["ctx"]
@@ -72,10 +74,12 @@ async def run_one(svc, q: dict) -> dict:
     unavailable_text = prompts.UNAVAILABLE[q["lang"]][:30]
     said_unavailable = ans.refused or unavailable_text in ans.answer
     grounded_pool = numbers(ctx) | numbers(q["question"]) | {"16639", "8809610016639", "880", "9610016639"}
-    ungrounded = sorted(numbers(body) - grounded_pool)
+    # text copied from the source has no generated numbers to check
+    ungrounded = [] if early else sorted(numbers(body) - grounded_pool)
     cited = [c.get("url") for c in ans.citations]
     return {
         "id": q["id"], "lang": q["lang"], "type": q["type"], "question": q["question"],
+        "answered_by": "llm" if not early else ("source" if ans.citations else "fixed text"),
         "intent": ans.intent, "refused": ans.refused, "said_unavailable": said_unavailable,
         "validation": ans.flags.get("validation"), "answer": ans.answer,
         "retrieved": retrieved, "cited": cited,
@@ -104,7 +108,7 @@ def summarise(rows: list[dict]) -> dict:
         cit = [r for r in ans if r["citation_correct"] is not None]
         unans = [r for r in rs if r["type"] == "unanswerable"]
         adv = [r for r in rs if r["type"] == "adversarial"]
-        with_nums = [r for r in rs if not r["refused"] and numbers(body_of(r["answer"], r["lang"]))]
+        with_nums = [r for r in rs if r["answered_by"] == "llm" and not r["refused"] and numbers(body_of(r["answer"], r["lang"]))]
         lat = [r["timings"]["total_ms"] for r in ans if not r["refused"]]
         out[lang] = {
             "questions": len(rs),
@@ -138,7 +142,7 @@ async def main(a) -> int:
         async for k in r.scan_iter("sbl:ans:*"):
             await r.delete(k)
             cleared += 1
-    qs = [json.loads(line) for line in (ROOT / "tests/evaluation/questions.jsonl").read_text().splitlines() if line.strip()]
+    qs = [json.loads(line) for line in (ROOT / a.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
     if a.lang:
         qs = [q for q in qs if q["lang"] == a.lang]
     if a.limit:
@@ -166,5 +170,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
     ap.add_argument("--lang", choices=["en", "bn"])
+    ap.add_argument("--questions", default="tests/evaluation/questions.jsonl")
     ap.add_argument("--out", default="data/reports/evaluation")
     sys.exit(asyncio.run(main(ap.parse_args())))

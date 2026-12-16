@@ -43,6 +43,21 @@ UNAVAILABLE = {
     "bn": ("এই বিষয়ে যাচাইকৃত তথ্য বর্তমানে নেই। অনুগ্রহ করে সোনালী ব্যাংকের হটলাইন ১৬৬৩৯ (বিদেশ থেকে +৮৮০ ৯৬১০০১৬৬৩৯) "
            "নম্বরে যোগাযোগ করুন অথবা www.sonalibank.com.bd দেখুন।"),
 }
+PERSONAL = {
+    "en": ("I cannot see anyone's account, balance or transactions. Please use the Sonali eWallet app, visit your "
+           "branch or call 16639. Never share your PIN, OTP or password in this chat."),
+    "bn": ("আমি কারও হিসাব, ব্যালেন্স বা লেনদেন দেখতে পারি না। ব্যালেন্স জানতে সোনালী ই-ওয়ালেট অ্যাপ ব্যবহার করুন, আপনার শাখায় যান "
+           "অথবা ১৬৬৩৯ নম্বরে কল করুন। এই চ্যাটে কখনো পিন, ওটিপি বা পাসওয়ার্ড লিখবেন না।"),
+}
+LIVE_RATE = {
+    "en": ("Today's rates and prices change every day, so I do not have them. Please see www.sonalibank.com.bd or "
+           "call 16639."),
+    "bn": "প্রতিদিন বদলায় এমন রেট বা দাম আমার কাছে নেই। আজকের তথ্যের জন্য www.sonalibank.com.bd দেখুন অথবা ১৬৬৩৯ নম্বরে কল করুন।",
+}
+ASK_PLACE = {
+    "en": "I could not find that branch or ATM. Please include the branch name or district, or call 16639.",
+    "bn": "এই প্রশ্নের নির্দিষ্ট তথ্য তালিকায় পাইনি। শাখার নাম বা জেলা লিখে আবার প্রশ্ন করুন, অথবা ১৬৬৩৯ নম্বরে কল করুন।",
+}
 GREETING = {
     "en": ("Hello! I am the Sonali Bank information assistant. I can help with deposit and loan products, banking "
            "services, branches and ATMs. What would you like to know?"),

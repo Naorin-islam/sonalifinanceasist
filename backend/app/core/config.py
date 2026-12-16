@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     rerank_top_k: int = 5
     rerank_min_score: float = 0.05
     dense_min_score: float = 0.45
+    quote_min_score: float = 0.6  # quoted answers whose subject is not a known product need a closer match
     context_token_budget: int = 3000
     answer_cache_ttl: int = 3600
     # answer branch/ATM questions straight from the verified directory, without the LLM (for small local models)

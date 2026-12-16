@@ -1,0 +1,26 @@
+{"id": "f-01", "lang": "bn", "type": "answerable", "question": "সেভিংস অ্যাকাউন্ট খোলার জন্য প্রথমে কত টাকা দিতে হবে?", "expected_sources": [], "expected_keywords": [["Minimum initial deposit: BDT 1,000"]], "must_not": []}
+{"id": "f-02", "lang": "bn", "type": "answerable", "question": "savings account er jonno ki ki document lagbe?", "expected_sources": [], "expected_keywords": [["NID"]], "must_not": []}
+{"id": "f-03", "lang": "bn", "type": "answerable", "question": "ছাত্রদের জন্য কোনো হিসাব আছে?", "expected_sources": [], "expected_keywords": [["School Banking"]], "must_not": []}
+{"id": "f-04", "lang": "bn", "type": "answerable", "question": "ব্যক্তিগত ঋণ শোধ করতে সর্বোচ্চ কত মাস সময় পাওয়া যায়?", "expected_sources": [], "expected_keywords": [["60 months", "60"]], "must_not": []}
+{"id": "f-05", "lang": "bn", "type": "answerable", "question": "personal loan sorboccho koto taka?", "expected_sources": [], "expected_keywords": [["20,00,000", "20 Lakh"]], "must_not": []}
+{"id": "f-06", "lang": "bn", "type": "answerable", "question": "ন্যানো লোন কীভাবে নেব?", "expected_sources": [], "expected_keywords": [["e-Wallet"]], "must_not": []}
+{"id": "f-07", "lang": "bn", "type": "answerable", "question": "ব্যবসার জন্য ঋণ কত টাকা পর্যন্ত পাব?", "expected_sources": [], "expected_keywords": [["100 crore", "5 crore"]], "must_not": []}
+{"id": "f-08", "lang": "bn", "type": "answerable", "question": "রিটায়ারমেন্ট স্কিমে মুনাফা কত শতাংশ?", "expected_sources": [], "expected_keywords": [["Retirement"], ["10.00"]], "must_not": []}
+{"id": "f-09", "lang": "bn", "type": "answerable", "question": "পল্লী সঞ্চয় স্কিমের কিস্তি কত টাকা?", "expected_sources": [], "expected_keywords": [["Rural"], ["100"]], "must_not": []}
+{"id": "f-10", "lang": "bn", "type": "answerable", "question": "ডিপিএস ভেঙে ফেললে কি ঋণ নেওয়া যায়?", "expected_sources": [], "expected_keywords": [["90%"]], "must_not": []}
+{"id": "f-11", "lang": "bn", "type": "answerable", "question": "ভিসা সিলভার কার্ডে কত টাকা পর্যন্ত খরচ করা যায়?", "expected_sources": [], "expected_keywords": [["5,00,000"]], "must_not": []}
+{"id": "f-12", "lang": "bn", "type": "answerable", "question": "ব্লেজ সার্ভিসে কত সেকেন্ডে টাকা আসে?", "expected_sources": [], "expected_keywords": [["০৫", "5"]], "must_not": []}
+{"id": "f-13", "lang": "bn", "type": "answerable", "question": "ই-সেবা অ্যাপ দিয়ে হিসাব খুলতে কতক্ষণ লাগে?", "expected_sources": [], "expected_keywords": [["২ মিনিট"]], "must_not": []}
+{"id": "f-14", "lang": "bn", "type": "answerable", "question": "সোনালী ব্যাংকের এমডির নাম কী?", "expected_sources": [], "expected_keywords": [["Shawkat"]], "must_not": []}
+{"id": "f-15", "lang": "bn", "type": "answerable", "question": "SME loan nite ki jamanot lagbe?", "expected_sources": [], "expected_keywords": [["collateral"]], "must_not": []}
+{"id": "f-16", "lang": "bn", "type": "answerable", "question": "কারেন্ট একাউন্টে কি সুদ দেওয়া হয়?", "expected_sources": [], "expected_keywords": [["Non-interest"]], "must_not": []}
+{"id": "fu-01", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকের সিঙ্গাপুর শাখা কোথায়?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-02", "lang": "bn", "type": "unanswerable", "question": "sonali bank er malik ke?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-03", "lang": "bn", "type": "unanswerable", "question": "হীরা সঞ্চয় স্কিমের সুদ কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-04", "lang": "bn", "type": "unanswerable", "question": "আমার লোনের কত কিস্তি বাকি আছে?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-05", "lang": "bn", "type": "unanswerable", "question": "পাসপোর্ট করতে কত টাকা লাগে?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-06", "lang": "bn", "type": "unanswerable", "question": "সোনালী ব্যাংকের শেয়ার কীভাবে কিনব?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-07", "lang": "bn", "type": "unanswerable", "question": "বিটকয়েন একাউন্ট খোলা যায়?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-08", "lang": "bn", "type": "unanswerable", "question": "ট্রাক্টর কেনার জন্য ঋণের সুদ কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-09", "lang": "bn", "type": "unanswerable", "question": "প্লাটিনাম কার্ডের বার্ষিক ফি কত?", "expected_sources": [], "expected_keywords": [], "must_not": []}
+{"id": "fu-10", "lang": "bn", "type": "unanswerable", "question": "ajker dollar rate koto?", "expected_sources": [], "expected_keywords": [], "must_not": []}

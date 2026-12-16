@@ -27,6 +27,14 @@ IDENTITY = re.compile(
     r"(তুমি|আপনি)\s+(কি|কী)\s+((কি|কী)\s+)?(করো|কর|করেন|করতে\s+(পারো|পার|পারেন)))[\s!.,।?]*$", re.I)
 OUT_OF_SCOPE = re.compile(r"\b(weather|cricket|football|movie|song|recipe|politic|election|joke|poem|(?<!swift )(?<!branch )(?<!routing )code|python|"
                           r"bitcoin|crypto)\b|আবহাওয়া|ক্রিকেট|সিনেমা|গান|রাজনীতি|নির্বাচন|কৌতুক|কবিতা", re.I)
+# the customer's own account: the assistant has no access to it
+PERSONAL = re.compile(r"\bmy\b.{0,30}\b(balance|statement|transactions?)\b|how\s+much\b.{0,20}\bin\s+my\s+(\w+\s+)?account|"
+                      r"আমার.{0,30}(ব্যালেন্স|স্টেটমেন্ট|লেনদেন)|আমার.{0,20}(হিসাব|একাউন্ট|অ্যাকাউন্ট).{0,12}কত\s*টাকা\s*(আছে|জমা)|"
+                      r"আমার.{0,30}(ঋণ|লোন|কিস্তি|কার্ড).{0,20}(বাকি|বকেয়া|বকেয়া)", re.I)
+# figures that change every day are not in the knowledge base
+LIVE = re.compile(r"(আজ|এখন|বর্তমান|today|current).{0,40}(রেট|দাম|দর\b|ভরি|বিনিময়|বিনিময়|exchange\s+rate|share\s+price|gold\s+price)|"
+                  r"(ডলার|ইউরো|পাউন্ড|রিয়াল|রিয়াল|dollar|euro)\S*\s+(রেট|দাম|দর|বিনিময়|বিনিময়|rate)|শেয়ারের\s*দাম|শেয়ারের\s*দাম", re.I)
+OTHER_BANK = re.compile(r"(রূপালী|জনতা|অগ্রণী|পূবালী|ব্র্যাক|ডাচ.?বাংলা|সিটি|উত্তরা)\s+ব্যাংক|\b(rupali|janata|agrani|pubali|brac|dutch.?bangla|city)\s+bank", re.I)
 BANK_HINT = re.compile(r"bank|sonali|ব্যাংক|সোনালী|টাকা|taka|\btk\b|bdt", re.I)
 _COMPILED = {k: [re.compile(p, re.I) for p in v] for k, v in LEXICON.items()}
 CATEGORY_FOR_INTENT = {"deposit": "deposit", "loan": "loan", "service": "service", "branch": "branch", "atm": "atm",
@@ -38,6 +46,12 @@ def classify(text: str) -> str:
         return "greeting"
     if IDENTITY.match(text):
         return "identity"
+    if OTHER_BANK.search(text) and not re.search(r"sonali|সোনালী", text, re.I):
+        return "out_of_scope"
+    if PERSONAL.search(text):
+        return "personal"
+    if LIVE.search(text):
+        return "live_rate"
     scores = {k: sum(len(rx.findall(text)) for rx in rxs) for k, rxs in _COMPILED.items()}
     best = max(scores, key=lambda k: scores[k])
     if scores[best] == 0:

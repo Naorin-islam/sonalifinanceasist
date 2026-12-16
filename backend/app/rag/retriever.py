@@ -113,7 +113,8 @@ class Retriever:
                 m.rrf += 1.0 / (RRF_K + rank + 1)
         return sorted(merged.values(), key=lambda c: c.rrf, reverse=True)
 
-    async def retrieve(self, db: AsyncSession, query: str, category: str | None) -> RetrievalResult:
+    async def retrieve(self, db: AsyncSession, query: str, category: str | None, wide: bool = False) -> RetrievalResult:
+        """wide: return every fused candidate, for a caller that applies its own relevance check."""
         s, t = self.s, {}
         t0 = time.perf_counter()
         vec = (await self.embedder.embed([query]))[0]
@@ -127,7 +128,12 @@ class Retriever:
             dense = await self.dense(db, vec, None, s.retrieval_top_n)
             kw = await self.keyword(db, query, None, s.retrieval_top_n)
         t["search_ms"] = round((time.perf_counter() - t1) * 1000)
-        fused = self.fuse(dense, kw)[: s.rerank_candidates]
+        fused = self.fuse(dense, kw)
+        if not wide:
+            fused = fused[: s.rerank_candidates]
+        if wide:
+            t["retrieval_ms"] = round((time.perf_counter() - t0) * 1000)
+            return RetrievalResult(fused, t, False, used)
         t2 = time.perf_counter()
         scores = await self.reranker.score(query, [f"{c.title}\n{c.text}" for c in fused]) if self.reranker else None
         t["rerank_ms"] = round((time.perf_counter() - t2) * 1000)

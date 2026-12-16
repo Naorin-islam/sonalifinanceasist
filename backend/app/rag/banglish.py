@@ -16,13 +16,15 @@ WORDS = {
     "সর্বনিম্ন": "sorbonimno shorbonimno", "সর্বোচ্চ": "sorboccho shorboccho", "কাগজপত্র": "kagojpotro kagoj kagojpatro",
     "সঞ্চয়ী": "sonchoyi shonchoyi", "হিসাব": "hisab hishab", "আমানত": "amanot", "ঋণ": "rin", "লোন": "lon",
     "সুদের": "suder shuder", "সুদ": "sud shud", "মুনাফা": "munafa", "মেয়াদ": "meyad", "কিস্তি": "kisti",
-    "যোগ্যতা": "joggota jogyota", "জমা": "joma", "সুবিধা": "subidha shubidha", "সেবা": "sheba", "অভিযোগ": "ovijog obhijog",
+    "যোগ্যতা": "joggota jogyota", "জমা": "joma", "সুবিধা": "subidha shubidha", "সেবা": "sheba", "জামানত": "jamanot jamanat", "নারী": "nari mohila", "কবে": "kobe", "মালিক": "malik", "বাকি": "baki", "আজ": "aj ajke", "কিভাবে": "kibhave", "অভিযোগ": "ovijog obhijog",
 }
 # banking words that Bangla speakers keep in English
 MIXED = {"সঞ্চয়ী হিসাব": r"savings?\s+(?:account|acc?|একাউন্ট)", "চলতি হিসাব": r"current\s+(?:account|acc?)",
          "পার্সোনাল লোন": r"personal\s+lo(?:an|n)", "ন্যানো লোন": r"nano\s+lo(?:an|n)",
          "স্কুল ব্যাংকিং হিসাব": r"school\s+banking(?:\s+account)?", "কাগজপত্র": r"documents?|papers?",
-         "সর্বনিম্ন": r"minimum", "সর্বোচ্চ": r"maximum", "এফডিআর": r"fdr", "ডিপিএস": r"dps"}
+         "সর্বনিম্ন": r"minimum", "সর্বোচ্চ": r"maximum", "এফডিআর": r"fdr", "ডিপিএস": r"dps",
+         "ক্রেডিট কার্ড": r"credit\s+card", "ডেবিট কার্ড": r"debit\s+card", "লকার": r"locker", "এসএমই": r"sme",
+         "এসএমএস": r"sms", "একাউন্ট": r"accounts?|acc", "লোন": r"loans?", "ব্যালেন্স": r"balance", "চার্জ": r"charges?"}
 _TO_BN = {latin: bn for bn, forms in WORDS.items() for latin in forms.split()}
 # these spellings are also English words or names, so they never decide the language on their own
 _WEAK = {"ke", "ki", "kon", "har", "pari", "chan", "rin", "lon", "sud", "lage", "tk", "ase", "kot", "korte"}
