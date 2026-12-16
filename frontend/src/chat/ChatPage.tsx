@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { formatTime, t, type Lang } from '../lib/i18n'
 import { Markdown } from '../lib/markdown'
 import type { ChatMessage, ChatStatus } from '../lib/types'
+import HomePage from '../home/HomePage'
 import { useChat } from './useChat'
 
 const MAX = 1000
@@ -184,7 +185,10 @@ function MessageView({ m, lang, onFeedback }: {
   )
 }
 
-function ChatPanel({ lang, setLang, onClose, phase }: { lang: Lang; setLang: (l: Lang) => void; onClose: () => void; phase: 'closed' | 'open' | 'closing' }) {
+/** A question sent from the home page; `id` makes asking the same question twice work. */
+interface Ask { id: number; text: string }
+
+function ChatPanel({ lang, setLang, onClose, phase, ask }: { lang: Lang; setLang: (l: Lang) => void; onClose: () => void; phase: 'closed' | 'open' | 'closing'; ask: Ask | null }) {
   const [input, setInput] = useState('')
   const [note, setNote] = useState(true) // safety note: shown on the first opening, then tucked away
   useEffect(() => { const id = window.setTimeout(() => setNote(false), 4500); return () => window.clearTimeout(id) }, [])
@@ -214,6 +218,14 @@ function ChatPanel({ lang, setLang, onClose, phase }: { lang: Lang; setLang: (l:
     setInput('')
     taRef.current?.focus()
   }
+
+  const asked = useRef(0)
+  useEffect(() => {
+    if (!ask || ask.id === asked.current) return
+    asked.current = ask.id
+    if (chat.busy) setInput(ask.text) // an answer is still being written: keep the question ready to send
+    else chat.send(ask.text.slice(0, MAX), errors)
+  }, [ask, chat, errors])
 
   return (
     <section id="sbl-chat-panel" data-noscrollbar aria-label={t(lang, 'appName')} lang={lang}
@@ -278,15 +290,17 @@ function ChatPanel({ lang, setLang, onClose, phase }: { lang: Lang; setLang: (l:
   )
 }
 
-/** Public page: only a floating launcher; the chat opens in a compact panel. */
+/** Public page: the home page with a floating launcher; the chat opens in a compact panel. */
 export default function ChatPage() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('sbl_lang') as Lang) || 'en')
   const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed')
   const [mounted, setMounted] = useState(false) // keep the conversation after the first open
   const launcherRef = useRef<HTMLButtonElement>(null)
+  const [ask, setAsk] = useState<Ask | null>(null)
   const open = phase === 'open'
 
   const show = () => { setMounted(true); setPhase('open') }
+  const askFromHome = (text: string) => { setAsk((a) => ({ id: (a?.id ?? 0) + 1, text: text.trim() })); show() }
   const hide = () => {
     setPhase('closing')
     window.setTimeout(() => setPhase((p) => (p === 'closing' ? 'closed' : p)), 280)
@@ -303,12 +317,8 @@ export default function ChatPage() {
 
   return (
     <div className="min-h-full bg-white">
-      {mounted && <ChatPanel lang={lang} setLang={setLang} onClose={hide} phase={phase} />}
-      {phase === 'closed' && (
-        <button onClick={show} lang="bn"
-          className="sbl-float fixed right-[92px] bottom-[34px] z-50 rounded-full bg-white px-4 py-2 text-[13.5px] font-medium text-ink shadow-[0_6px_24px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.05]">
-          <span className="font-semibold text-brand">সোনালী</span> · আমাকে জিজ্ঞেস করুন
-        </button>)}
+      <HomePage lang={lang} setLang={setLang} onAsk={askFromHome} />
+      {mounted && <ChatPanel lang={lang} setLang={setLang} onClose={hide} phase={phase} ask={ask} />}
       <button ref={launcherRef} onClick={() => (open ? hide() : show())}
         aria-expanded={open} aria-controls="sbl-chat-panel" aria-label={open ? t(lang, 'close') : t(lang, 'appName')}
         className={`fixed right-6 bottom-6 z-50 h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_8px_24px_rgba(15,76,58,0.35)] transition-transform duration-300 ease-[cubic-bezier(.32,.72,0,1)] hover:scale-105 hover:bg-brand-hover active:scale-95 ${open ? 'hidden sm:flex' : 'flex'}`}>

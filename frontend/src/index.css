@@ -22,6 +22,7 @@
   --color-brand-hover: #0A3A2C;
   --color-brand-soft: #E8F1EE;
   --color-gold: #B8860B;
+  --color-gold-bright: #D4A62A;
   --color-gold-soft: #FBF5E6;
   --color-danger: #B42318;
   --color-danger-soft: #FEF3F2;
@@ -65,9 +66,9 @@ body { @apply bg-white text-ink antialiased; font-family: var(--font-sans); }
   .sbl-pop, .sbl-pop-out, .sbl-pop .sbl-stagger, .sbl-msg, .sbl-fade, .sbl-icon, .sbl-float { animation: none }
 }
 
-/* public chat: no visible scrollbars anywhere (content still scrolls) */
-html:has(#sbl-chat-panel), #sbl-chat-panel, #sbl-chat-panel * { scrollbar-width: none; }
-html:has(#sbl-chat-panel)::-webkit-scrollbar, #sbl-chat-panel ::-webkit-scrollbar, #sbl-chat-panel::-webkit-scrollbar { display: none; }
+/* chat panel: no visible scrollbars (content still scrolls) */
+#sbl-chat-panel, #sbl-chat-panel * { scrollbar-width: none; }
+#sbl-chat-panel ::-webkit-scrollbar, #sbl-chat-panel::-webkit-scrollbar { display: none; }
 .sbl-note-in { animation: sbl-rise .6s cubic-bezier(.32,.72,0,1) .25s both; }
 
 /* progress line: shimmering text and steps that rise in */
@@ -79,3 +80,21 @@ html:has(#sbl-chat-panel)::-webkit-scrollbar, #sbl-chat-panel ::-webkit-scrollba
 }
 .sbl-step { animation: sbl-rise .45s cubic-bezier(.32,.72,0,1) both; }
 @media (prefers-reduced-motion: reduce) { .sbl-shimmer { animation: none; color: #17181A } .sbl-step { animation: none } }
+
+/* home page */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.home-h1 { font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.6rem); line-height: 1.08; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.home-h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.2; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.home:lang(bn) .home-h1 { line-height: 1.35; letter-spacing: 0; font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.1rem); }
+.home:lang(bn) .home-h2 { line-height: 1.45; letter-spacing: 0; }
+.home section .text-white:focus-visible, .home section.bg-brand button:focus-visible, .home footer a:focus-visible { outline-color: var(--color-gold-bright); }
+/* sample answer drawn as a bank counter slip with a tear line */
+.home-slip { border-radius: 6px; box-shadow: 0 18px 40px rgb(0 0 0 / .22); }
+.home-perf {
+  height: 16px; margin: 0 -8px;
+  background:
+    radial-gradient(circle at 8px 50%, var(--color-brand) 8px, transparent 8.5px) left / 50% 100% no-repeat,
+    radial-gradient(circle at calc(100% - 8px) 50%, var(--color-brand) 8px, transparent 8.5px) right / 50% 100% no-repeat,
+    repeating-linear-gradient(90deg, #B9BDC6 0 6px, transparent 6px 12px) 24px 50% / calc(100% - 48px) 1.5px no-repeat;
+}

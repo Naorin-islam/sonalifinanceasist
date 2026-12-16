@@ -7,7 +7,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../lib/api'
 
 const schema = z.object({
-  username: z.string().trim().min(3, 'Enter your username').max(64).regex(/^[A-Za-z0-9._-]+$/, 'Invalid characters'),
+  username: z.string().trim().min(3, 'Enter your username').max(64).regex(/^[A-Za-z0-9._-]+$/, 'Use your dashboard username, not an email address'),
   password: z.string().min(1, 'Enter your password').max(128),
 })
 type Form = z.infer<typeof schema>
@@ -56,7 +56,7 @@ export default function LoginPage() {
         <div className="flex items-center justify-center p-6 sm:p-10 lg:col-span-6 lg:px-14 lg:py-8">
           <div className="w-full max-w-[440px]">
             <h1 className="text-[24px] font-bold text-ink">Sign In</h1>
-            <p className="mt-1 text-[13px] text-body">Administrator access to the knowledge base.</p>
+            <p className="mt-1 text-[13px] text-body">Use the username created for this dashboard. Email and GitHub accounts do not work here.</p>
             <form className="mt-5 space-y-3.5" onSubmit={handleSubmit(onSubmit)} noValidate>
               <div>
                 <label htmlFor="username" className="label">Username</label>

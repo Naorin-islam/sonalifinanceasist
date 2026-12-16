@@ -20,6 +20,7 @@ from ..db.models import Conversation, Message
 from ..llm.ollama import LLMUnavailable, OllamaClient
 from ..pipeline.clean import detect_language
 from ..rag import prompts
+from ..rag.banglish import is_banglish, to_bangla
 from ..rag.classifier import CATEGORY_FOR_INTENT, classify
 from ..rag.context import Source, build_context
 from ..rag.gazetteer import english_terms
@@ -60,6 +61,37 @@ def _last_verified(sources: list[Source]) -> str | None:
     return min(dates) if dates else None
 
 
+_BULLET = re.compile(r"^[-*•]\s+")
+
+
+def _is_heading(line: str) -> bool:
+    words = [w for w in re.findall(r"[A-Za-z][\w'-]*", line) if w.lower() not in ("and", "of", "for", "the")]
+    return bool(words) and len(words) <= 6 and not re.search(r"\d|[.;।]$", line) and \
+        (line.endswith(":") or all(w[0].isupper() for w in words))
+
+
+def format_quote(text: str, terms: str = "", limit: int = 1200) -> str:
+    """Lay out source text for reading: one item per line, headings in bold, starting at the section asked about."""
+    lines: list[str] = []
+    for ln in (x.strip() for x in text.split("\n")):
+        if not ln:
+            continue
+        # a line that starts in lower case continues a sentence that the web page wrapped
+        if lines and ln[:2].isalpha() and ln[0].islower() and not re.search(r"[.:;!?।]$", lines[-1]):
+            lines[-1] += " " + ln
+        else:
+            lines.append(_BULLET.sub("", ln))
+    starts = [i for i, ln in enumerate(lines) if _is_heading(ln) and ln.lower().strip(": ") in terms]
+    out, used = [], 0
+    for ln in lines[max(starts, default=0):]:
+        used += len(ln)
+        if used > limit and out:
+            out.append("\n...")
+            break
+        out.append(f"\n**{ln}**" if _is_heading(ln) else f"- {ln}")
+    return "\n".join(out).strip()
+
+
 def _footer(lang: str, date: str | None) -> str:
     return f"\n\n{prompts.VERIFIED_LABEL[lang]}: {date}" if date else ""
 
@@ -82,9 +114,16 @@ class ChatService:
             return ChatAnswer(prompts.INJECTION_REFUSAL[lang], lang, "blocked", refused=True,
                               flags={**flags, "injection": True}), None
         intent = classify(sc.text)
+        if is_banglish(sc.text):  # answer in Bangla and search with Bangla words
+            lang = "bn"
+            if intent not in ("greeting", "identity"):
+                sc.text = to_bangla(sc.text)
+                intent = classify(sc.text)
         prefix = prompts.SENSITIVE_WARNING[lang] + "\n\n" if sc.masked else ""
         if intent == "greeting":
             return ChatAnswer(prefix + prompts.GREETING[lang], lang, intent, flags=flags), None
+        if intent == "identity":
+            return ChatAnswer(prefix + prompts.IDENTITY[lang], lang, intent, flags=flags), None
         if intent == "out_of_scope":
             return ChatAnswer(prefix + prompts.OUT_OF_SCOPE[lang], lang, intent, refused=True, flags=flags), None
 
@@ -137,7 +176,7 @@ class ChatService:
                                   "text": best.text, "last_verified_at": best.last_verified_at,
                                   "document_id": best.document_id, "publication_date": best.publication_date}],
                                 self.s.context_token_budget)[1][0] if best else sources[0]
-            quote = top.text if len(top.text) <= 1200 else top.text[:1200].rsplit("\n", 1)[0] + "\n..."
+            quote = format_quote(top.text, en_terms)
             lv = _last_verified([top])
             return ChatAnswer(f"{prefix}{prompts.EXTRACT_INTRO[lang]} [1]\n\n**{top.title}**\n\n{quote}{_footer(lang, lv)}",
                               lang, intent, [top.citation()], lv, flags=flags, timings=timings), None

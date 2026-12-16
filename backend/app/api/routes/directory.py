@@ -1,10 +1,13 @@
 """Public branch and ATM directory (FR-DIR-01/02): approved structured records only."""
+import re
+
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import String, cast, func, select
+from sqlalchemy import String, cast, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ...db.models import Document, KnowledgeRecord, Status
 from ...db.session import get_db
+from ...rag.gazetteer import expand_place_terms
 from ...security.rate_limit import public_limit
 
 router = APIRouter(prefix="/api/v1", tags=["directory"], dependencies=[Depends(public_limit)])
@@ -15,7 +18,10 @@ async def _list(db, rtype: str, q: str | None, district: str | None, division: s
             .where(KnowledgeRecord.record_type == rtype, KnowledgeRecord.status == Status.approved,
                    Document.status == Status.approved))
     if q:
-        stmt = stmt.where(func.lower(cast(KnowledgeRecord.data, String)).contains(q.lower()))
+        # the directory is in English: a Bangla place name is searched by its English spellings
+        terms = (expand_place_terms(q) if re.search(r"[\u0980-\u09FF]", q) else []) or [q]
+        blob = func.lower(cast(KnowledgeRecord.data, String))
+        stmt = stmt.where(or_(*[blob.contains(t.lower()) for t in terms]))
     if district:
         stmt = stmt.where(func.lower(KnowledgeRecord.data["district"].astext) == district.lower())
     if division:

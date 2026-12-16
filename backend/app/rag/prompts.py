@@ -49,6 +49,14 @@ GREETING = {
     "bn": ("আসসালামু আলাইকুম! আমি সোনালী ব্যাংকের তথ্য সহায়ক। আমানত ও ঋণ পণ্য, ব্যাংকিং সেবা, শাখা ও এটিএম সম্পর্কে "
            "আপনাকে সাহায্য করতে পারি। আপনি কী জানতে চান?"),
 }
+IDENTITY = {
+    "en": ("I am the Sonali Bank information assistant, an AI chatbot. I answer from verified public information about:\n"
+           "- Deposit accounts and schemes\n- Loans\n- Cards, remittance and digital services\n- Branches and ATMs\n\n"
+           "I cannot see any account or carry out transactions. What would you like to know?"),
+    "bn": ("আমি সোনালী ব্যাংকের তথ্য সহায়ক, একটি এআই চ্যাটবট। যাচাইকৃত তথ্য থেকে আমি এসব বিষয়ে উত্তর দিই:\n"
+           "- আমানত হিসাব ও স্কিম\n- ঋণ\n- কার্ড, রেমিট্যান্স ও ডিজিটাল সেবা\n- শাখা ও এটিএম\n\n"
+           "আমি কারও অ্যাকাউন্ট দেখতে বা লেনদেন করতে পারি না। আপনি কী জানতে চান?"),
+}
 OUT_OF_SCOPE = {
     "en": ("I can only help with information about Sonali Bank's products and services, such as deposits, loans, "
            "cards, remittance, branches and ATMs."),

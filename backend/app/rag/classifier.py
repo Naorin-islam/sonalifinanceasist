@@ -17,8 +17,14 @@ LEXICON: dict[str, list[str]] = {
                r"নীতি", r"চার্জ", r"ফি", r"অভিযোগ", r"নিয়ম"],
     "faq": [r"\bfaq\b", r"how\s+(do|can)\s+i", r"কিভাবে", r"কীভাবে"],
 }
-GREETING = re.compile(r"^\s*(hi|hello|hey|salam|assalamu?\s*alaikum|good\s*(morning|afternoon|evening)|thanks?|thank\s*you|"
+GREETING = re.compile(r"^\s*(hi|hello|hey|salam|ass?alamu?\s*(o\s*)?alai?kum|kemon\s+(acho|achen|aso|asen)|dhonn?obad|কেমন\s+(আছো|আছেন|আছ)|good\s*(morning|afternoon|evening)|thanks?|thank\s*you|"
                       r"হ্যালো|হাই|আসসালামু?\s*আলাইকুম|সালাম|ধন্যবাদ|শুভ\s*(সকাল|সন্ধ্যা))[\s!.,।?]*$", re.I)
+IDENTITY = re.compile(
+    r"^\s*((who|what)\s+(are|r)\s+(you|u)|what(\s+is|'s)\s+your\s+name|introduce\s+yourself|what\s+(can|do)\s+you\s+do|"
+    r"how\s+can\s+you\s+help(\s+me)?|(tumi|apni|tmi)\s+(k|ke|ki)|(tomar|apnar)\s+(nam|name|porichoy)(\s+(ki|k))?|"
+    r"(tumi|apni)\s+(ki|k)\s+(ki\s+)?(koro|koren|korte\s+(paro|paren))|"
+    r"(তুমি|আপনি)\s+(কে|কি|কী)|(তোমার|আপনার)\s+(নাম|পরিচয়|পরিচয়)(\s+(কি|কী))?|"
+    r"(তুমি|আপনি)\s+(কি|কী)\s+((কি|কী)\s+)?(করো|কর|করেন|করতে\s+(পারো|পার|পারেন)))[\s!.,।?]*$", re.I)
 OUT_OF_SCOPE = re.compile(r"\b(weather|cricket|football|movie|song|recipe|politic|election|joke|poem|(?<!swift )(?<!branch )(?<!routing )code|python|"
                           r"bitcoin|crypto)\b|আবহাওয়া|ক্রিকেট|সিনেমা|গান|রাজনীতি|নির্বাচন|কৌতুক|কবিতা", re.I)
 BANK_HINT = re.compile(r"bank|sonali|ব্যাংক|সোনালী|টাকা|taka|\btk\b|bdt", re.I)
@@ -30,6 +36,8 @@ CATEGORY_FOR_INTENT = {"deposit": "deposit", "loan": "loan", "service": "service
 def classify(text: str) -> str:
     if GREETING.match(text):
         return "greeting"
+    if IDENTITY.match(text):
+        return "identity"
     scores = {k: sum(len(rx.findall(text)) for rx in rxs) for k, rxs in _COMPILED.items()}
     best = max(scores, key=lambda k: scores[k])
     if scores[best] == 0:
