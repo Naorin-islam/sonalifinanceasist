@@ -234,7 +234,7 @@ function ChatPanel({ lang, setLang, onClose, phase, ask }: { lang: Lang; setLang
       className={`${phase === 'closed' ? 'hidden' : phase === 'closing' ? 'sbl-pop-out' : 'sbl-pop'} fixed inset-0 z-50 flex flex-col overflow-hidden bg-white/95 backdrop-blur-xl sm:inset-auto sm:right-6 sm:bottom-24 sm:h-[min(600px,calc(100vh-128px))] sm:w-[380px] sm:rounded-[28px] sm:border sm:border-black/[0.06] sm:shadow-[0_20px_60px_rgba(0,0,0,0.12)]`}>
       <header className="sbl-stagger flex h-16 shrink-0 items-center justify-between gap-2 px-5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <h1 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-ink">{lang === 'bn' ? 'সোনালী সহায়ক' : 'Sonali Assistant'}</h1>
+          <h1 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-ink">{lang === 'bn' ? 'সোনালী ফাইন্যান্স অ্যাসিস্ট্যান্ট' : 'Sonali Finance Assistant'}</h1>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <div role="radiogroup" aria-label={t(lang, 'language')} className="flex rounded-[100px] bg-[#F2F2F7] p-0.5 text-[11.5px] font-semibold">

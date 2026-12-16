@@ -1,4 +1,4 @@
-# Sonali Bank AI Chatbot
+# Sonali Finance Assistant
 
 **Local, bilingual (Bangla / English) AI assistant and knowledge management system for Sonali Bank PLC public information.**
 

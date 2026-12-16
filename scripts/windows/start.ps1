@@ -25,7 +25,7 @@ function Start-Part([string]$Name, [int]$Port, [string]$Exe, [string]$Arguments,
     throw "$Name did not start. See $Logs\$Name.err.log"
 }
 
-Write-Host 'Starting Sonali Bank AI Chatbot...'
+Write-Host 'Starting Sonali Finance Assistant...'
 # 1. PostgreSQL: the project's own data folder on port 5433 (the installed PostgreSQL service is not touched)
 if (Test-Port 5433) { Write-Host '  postgres already running (port 5433)' }
 else {

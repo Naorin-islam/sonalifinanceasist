@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=str(REPO_ROOT / ".env"), extra="ignore")
 
     app_env: str = "development"
-    app_name: str = "Sonali Bank AI Assistant"
+    app_name: str = "Sonali Finance Assistant"
     log_level: str = "INFO"
     enable_api_docs: bool = True
 

@@ -15,7 +15,7 @@ interface HomeText {
 
 export const HOME: Record<Lang, HomeText> = {
   en: {
-    brand: 'Sonali Assistant', navTopics: 'Topics', navFinder: 'Branches and ATMs',
+    brand: 'Sonali Finance Assistant', navTopics: 'Topics', navFinder: 'Branches and ATMs',
     title: 'Ask about Sonali Bank in your own words',
     lead: 'Accounts, loans, cards, branches and ATMs. Write in Bangla, English or Banglish, and see the source of every answer.',
     ask: 'What do you want to know?', askButton: 'Ask', tryLabel: 'Try',
@@ -46,7 +46,7 @@ export const HOME: Record<Lang, HomeText> = {
     official: 'Official website', hotline: 'Bank hotline 16639',
   },
   bn: {
-    brand: 'সোনালী সহায়ক', navTopics: 'বিষয়', navFinder: 'শাখা ও এটিএম',
+    brand: 'সোনালী ফাইন্যান্স অ্যাসিস্ট্যান্ট', navTopics: 'বিষয়', navFinder: 'শাখা ও এটিএম',
     title: 'সোনালী ব্যাংক নিয়ে প্রশ্ন করুন, নিজের ভাষায়',
     lead: 'হিসাব, ঋণ, কার্ড, শাখা ও এটিএম। বাংলা, ইংরেজি বা বাংলিশে লিখুন, প্রতিটি উত্তরের সূত্র দেখে নিন।',
     ask: 'আপনি কী জানতে চান?', askButton: 'জিজ্ঞাসা', tryLabel: 'যেমন',

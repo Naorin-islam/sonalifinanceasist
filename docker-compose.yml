@@ -1,4 +1,4 @@
-# Sonali Bank AI Assistant - production-style local deployment.
+# Sonali Finance Assistant - production-style local deployment.
 #   docker compose up -d --build                      (Linux server; Ollama in a container)
 #   docker compose -f docker-compose.yml -f docker-compose.mac.yml up -d --build   (macOS: Ollama runs natively)
 #   add -f docker-compose.gpu.yml on a Linux host with an NVIDIA GPU

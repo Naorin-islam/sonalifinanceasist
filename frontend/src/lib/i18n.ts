@@ -2,7 +2,7 @@ export type Lang = 'en' | 'bn'
 
 const STRINGS = {
   en: {
-    appName: 'Sonali Bank AI Assistant', bank: 'Sonali Bank PLC', newChat: 'New conversation',
+    appName: 'Sonali Finance Assistant', bank: 'Sonali Bank PLC', newChat: 'New conversation',
     history: 'Conversations', noHistory: 'No conversations yet', clearAll: 'Clear all',
     welcomeTitle: 'How can we help you today?',
     welcomeBody: 'Ask about accounts, loans, cards, branches or ATMs. Verified Sonali Bank answers.',
@@ -17,7 +17,7 @@ const STRINGS = {
     stop: 'Stop', sourceExcerpt: 'Excerpt from the source', noSources: 'No sources for this answer.',
   },
   bn: {
-    appName: 'সোনালী ব্যাংক এআই সহায়ক', bank: 'সোনালী ব্যাংক পিএলসি', newChat: 'নতুন কথোপকথন',
+    appName: 'সোনালী ফাইন্যান্স অ্যাসিস্ট্যান্ট', bank: 'সোনালী ব্যাংক পিএলসি', newChat: 'নতুন কথোপকথন',
     history: 'কথোপকথন', noHistory: 'এখনো কোনো কথোপকথন নেই', clearAll: 'সব মুছুন',
     welcomeTitle: 'আজ আমরা আপনাকে কীভাবে সাহায্য করতে পারি?',
     welcomeBody: 'অ্যাকাউন্ট, ঋণ, কার্ড, শাখা বা এটিএম সম্পর্কে জিজ্ঞাসা করুন। যাচাইকৃত তথ্যে উত্তর।',

@@ -1,6 +1,6 @@
 # Installation Guide
 
-Step-by-step instructions to run the Sonali Bank AI Chatbot from a fresh clone. Every step is a
+Step-by-step instructions to run the Sonali Finance Assistant from a fresh clone. Every step is a
 copy-paste command with a check that tells you whether it worked, so a person or an automated agent can
 follow it top to bottom. Run all commands from the repository root unless a step says otherwise.
 

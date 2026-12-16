@@ -8,7 +8,7 @@
 @import "@fontsource/noto-sans-bengali/700.css";
 @import "tailwindcss";
 
-/* Sonali Bank AI Assistant theme: white and light neutrals, dark text, deep green primary, gold accent. */
+/* Sonali Finance Assistant theme: white and light neutrals, dark text, deep green primary, gold accent. */
 @theme {
   --font-sans: "Inter", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
   --color-ink: #17181A;
