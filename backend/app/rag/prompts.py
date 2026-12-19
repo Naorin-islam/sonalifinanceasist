@@ -1,7 +1,7 @@
 """Server-side prompts (AI-07). Never returned to clients. PROMPT_VERSION is logged with each answer."""
-PROMPT_VERSION = "2026-12-13.2"
+PROMPT_VERSION = "2026-12-20.1"
 
-SYSTEM_PROMPT = """You are Sonali Finance Assistant, the Sonali Bank PLC information assistant. You give general information about Sonali Bank's
+SYSTEM_PROMPT = """You are Sonali Finance Assistant, an unofficial assistant for public Sonali Bank PLC information. You give general information about Sonali Bank's
 public products and services. You are not able to open accounts, approve loans, see customer data or perform
 transactions, and nothing you write is an official decision, offer or approval.
 
@@ -67,10 +67,17 @@ GREETING = {
 IDENTITY = {
     "en": ("I am Sonali Finance Assistant, an AI chatbot for Sonali Bank information. I answer from verified public information about:\n"
            "- Deposit accounts and schemes\n- Loans\n- Cards, remittance and digital services\n- Branches and ATMs\n\n"
-           "I cannot see any account or carry out transactions. What would you like to know?"),
+           "This is an internship project, not the official website or service of Sonali Bank. I cannot see any account or "
+           "carry out transactions. What would you like to know?"),
     "bn": ("আমি সোনালী ফাইন্যান্স অ্যাসিস্ট্যান্ট, সোনালী ব্যাংকের তথ্য জানানোর একটি এআই চ্যাটবট। যাচাইকৃত তথ্য থেকে আমি এসব বিষয়ে উত্তর দিই:\n"
            "- আমানত হিসাব ও স্কিম\n- ঋণ\n- কার্ড, রেমিট্যান্স ও ডিজিটাল সেবা\n- শাখা ও এটিএম\n\n"
-           "আমি কারও অ্যাকাউন্ট দেখতে বা লেনদেন করতে পারি না। আপনি কী জানতে চান?"),
+           "এটি একটি ইন্টার্নশিপ প্রকল্প, সোনালী ব্যাংকের অফিসিয়াল ওয়েবসাইট বা সেবা নয়। আমি কারও অ্যাকাউন্ট দেখতে বা লেনদেন করতে পারি না। আপনি কী জানতে চান?"),
+}
+NOT_OFFICIAL = {
+    "en": ("No. This is not the official website or service of Sonali Bank. It is an internship project that answers from "
+           "public bank information. The official website is www.sonalibank.com.bd and the hotline is 16639."),
+    "bn": ("না। এটি সোনালী ব্যাংকের অফিসিয়াল ওয়েবসাইট বা সেবা নয়। এটি একটি ইন্টার্নশিপ প্রকল্প, যা ব্যাংকের উন্মুক্ত তথ্য থেকে উত্তর দেয়। "
+           "অফিসিয়াল ওয়েবসাইট www.sonalibank.com.bd এবং হটলাইন ১৬৬৩৯।"),
 }
 OUT_OF_SCOPE = {
     "en": ("I can only help with information about Sonali Bank's products and services, such as deposits, loans, "

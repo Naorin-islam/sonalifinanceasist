@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Lang } from '../lib/i18n'
+import { t, type Lang } from '../lib/i18n'
 import BranchFinder from './BranchFinder'
 import { HOME } from './content'
 
@@ -15,6 +15,10 @@ export default function HomePage({ lang, setLang, onAsk }: { lang: Lang; setLang
   return (
     <div lang={lang} className="home">
       <header className="sticky top-0 z-30 border-b border-line bg-white">
+        <p role="note" className="bg-warn-soft px-5 py-1.5 text-center text-[14px] leading-snug font-medium text-warn">
+          {t(lang, 'unofficial')}{' '}
+          <a href="https://www.sonalibank.com.bd" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap underline underline-offset-2">{x.official}</a>
+        </p>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <a href="#top" className="text-[19px] font-bold whitespace-nowrap text-brand">{x.brand}</a>
           <div className="flex items-center gap-1 text-[15px] font-medium text-body">
@@ -70,7 +74,7 @@ export default function HomePage({ lang, setLang, onAsk }: { lang: Lang; setLang
           </div>
         </section>
 
-        <section id="topics" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 lg:py-20">
+        <section id="topics" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-16 sm:px-8 lg:py-20">
           <h2 className="home-h2">{x.topicsTitle}</h2>
           <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-2">
             {x.topics.map((tp) => (

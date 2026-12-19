@@ -251,6 +251,7 @@ function ChatPanel({ lang, setLang, onClose, phase, ask }: { lang: Lang; setLang
             onClick={onClose} aria-label={t(lang, 'close')}>{Icon.close}</button>
         </div>
       </header>
+      <p role="note" className="shrink-0 bg-warn-soft px-5 py-1.5 text-center text-[12px] leading-snug font-medium text-warn">{t(lang, 'unofficial')}</p>
 
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div className="sbl-stagger flex-1 overflow-y-auto px-5 py-4" style={{ animationDelay: '60ms' }}>

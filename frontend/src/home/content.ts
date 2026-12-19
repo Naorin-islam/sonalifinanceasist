@@ -42,7 +42,7 @@ export const HOME: Record<Lang, HomeText> = {
       ['It cannot see your account', 'No balance, statement or transaction. Never type a PIN, OTP or password.'],
       ['Rates and charges can change', 'Open the source under the answer, or call 16639, before you decide.'],
     ],
-    notice: 'An internship project built on public information. It is not an official Sonali Bank PLC service.',
+    notice: 'This is not the official website of Sonali Bank PLC. It is an internship project built on public information. Please confirm rates, charges and rules with the bank.',
     official: 'Official website', hotline: 'Bank hotline 16639',
   },
   bn: {
@@ -73,7 +73,7 @@ export const HOME: Record<Lang, HomeText> = {
       ['আপনার অ্যাকাউন্ট দেখা যায় না', 'ব্যালেন্স, স্টেটমেন্ট বা লেনদেন নয়। পিন, ওটিপি বা পাসওয়ার্ড কখনো লিখবেন না।'],
       ['হার ও চার্জ বদলাতে পারে', 'সিদ্ধান্তের আগে উত্তরের নিচের সূত্র দেখুন অথবা ১৬৬৩৯ নম্বরে কল করুন।'],
     ],
-    notice: 'এটি উন্মুক্ত তথ্য দিয়ে তৈরি একটি ইন্টার্নশিপ প্রকল্প। সোনালী ব্যাংক পিএলসির অফিসিয়াল সেবা নয়।',
+    notice: 'এটি সোনালী ব্যাংক পিএলসির অফিসিয়াল ওয়েবসাইট নয়। উন্মুক্ত তথ্য দিয়ে তৈরি একটি ইন্টার্নশিপ প্রকল্প। সুদের হার, চার্জ ও নিয়ম ব্যাংক থেকে নিশ্চিত হয়ে নিন।',
     official: 'অফিসিয়াল ওয়েবসাইট', hotline: 'ব্যাংকের হটলাইন ১৬৬৩৯',
   },
 }

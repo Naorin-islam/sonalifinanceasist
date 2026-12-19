@@ -25,6 +25,18 @@ IDENTITY = re.compile(
     r"(tumi|apni)\s+(ki|k)\s+(ki\s+)?(koro|koren|korte\s+(paro|paren))|"
     r"(তুমি|আপনি)\s+(কে|কি|কী)|(তোমার|আপনার)\s+(নাম|পরিচয়|পরিচয়)(\s+(কি|কী))?|"
     r"(তুমি|আপনি)\s+(কি|কী)\s+((কি|কী)\s+)?(করো|কর|করেন|করতে\s+(পারো|পার|পারেন)))[\s!.,।?]*$", re.I)
+# "is this the official site?" must get a fixed answer: the LLM once said yes. Questions that ask for the address of the
+# official site, or about official fees and documents, do not match.
+_SELF_BN = r"(এটা|এটি|এইটা|এটাই|তুমি|আপনি|তোমরা|আপনারা|এই\s+(ওয়েব\s*সাইট|ওয়েব\s*সাইট|সাইট|চ্যাটবট|অ্যাপ|পেজ)\S*)"
+_OFFICIAL_BN = r"(অফিসিয়াল|অফিসিয়াল|অফিশিয়াল|অফিশিয়াল|দাপ্তরিক|আসল)"
+_SITE = r"(web\s*site|site|chat\s*bot|bot|app|page|assistant|service)"
+OFFICIAL = re.compile(
+    rf"^\s*(is|are)\s+(this|it|you|u)\b(\s+{_SITE})?.{{0,40}}\b(official|real\s+(web|site|sonali)\w*|(run|owned|made)\s+by|(from|part\s+of)\s+(the\s+)?(sonali\s+)?bank)\b"
+    rf"(?!\s+(fee|rate|charge|document|form)).{{0,40}}$|"
+    rf"^\s*(this|it)\s+is\b.{{0,30}}\bofficial\b.{{0,40}}\?\s*$|"
+    rf"^\s*(are\s+you|do\s+you\s+work\s+for)\s+sonali\s+bank\b.{{0,20}}$|"
+    rf"^\s*(eta|eita|eti|tumi|apni|ei\s+{_SITE}(\s*(ta|ti))?)\s+(ki\s+)?.{{0,40}}\b(official|ashol|asol)\b.{{0,40}}$|"
+    rf"^\s*{_SELF_BN}.{{0,40}}{_OFFICIAL_BN}.{{0,40}}$", re.I)
 OUT_OF_SCOPE = re.compile(r"\b(weather|cricket|football|movie|song|recipe|politic|election|joke|poem|(?<!swift )(?<!branch )(?<!routing )code|python|"
                           r"bitcoin|crypto)\b|আবহাওয়া|ক্রিকেট|সিনেমা|গান|রাজনীতি|নির্বাচন|কৌতুক|কবিতা", re.I)
 # the customer's own account: the assistant has no access to it
@@ -46,6 +58,8 @@ def classify(text: str) -> str:
         return "greeting"
     if IDENTITY.match(text):
         return "identity"
+    if OFFICIAL.match(text):
+        return "official"
     if OTHER_BANK.search(text) and not re.search(r"sonali|সোনালী", text, re.I):
         return "out_of_scope"
     if PERSONAL.search(text):

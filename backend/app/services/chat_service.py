@@ -117,7 +117,7 @@ class ChatService:
         intent = classify(sc.text)
         if is_banglish(sc.text):  # answer in Bangla and search with Bangla words
             lang = "bn"
-            if intent not in ("greeting", "identity"):
+            if intent not in ("greeting", "identity", "official"):
                 sc.text = to_bangla(sc.text)
                 intent = classify(sc.text)
         prefix = prompts.SENSITIVE_WARNING[lang] + "\n\n" if sc.masked else ""
@@ -125,6 +125,8 @@ class ChatService:
             return ChatAnswer(prefix + prompts.GREETING[lang], lang, intent, flags=flags), None
         if intent == "identity":
             return ChatAnswer(prefix + prompts.IDENTITY[lang], lang, intent, flags=flags), None
+        if intent == "official":
+            return ChatAnswer(prefix + prompts.NOT_OFFICIAL[lang], lang, intent, flags=flags), None
         if intent in ("personal", "live_rate"):
             text = prompts.PERSONAL if intent == "personal" else prompts.LIVE_RATE
             return ChatAnswer(prefix + text[lang], lang, intent, refused=True, flags=flags), None

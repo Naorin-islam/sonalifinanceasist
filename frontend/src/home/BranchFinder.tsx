@@ -32,7 +32,7 @@ export default function BranchFinder({ lang }: { lang: Lang }) {
 
   const busy = result?.key !== key
   return (
-    <section id="finder" className="scroll-mt-20 border-t border-line bg-canvas">
+    <section id="finder" className="scroll-mt-28 border-t border-line bg-canvas">
       <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 px-5 py-16 sm:px-8 lg:grid-cols-[320px_1fr] lg:py-20">
         <div>
           <h2 className="home-h2">{x.finderTitle}</h2>

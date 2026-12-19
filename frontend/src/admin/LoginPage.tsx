@@ -47,7 +47,7 @@ export default function LoginPage() {
             <div className="mb-4 h-1 w-12 rounded bg-[#D4A62A]" />
             <h2 className="max-w-md text-[28px] font-bold leading-tight">Knowledge Management Console</h2>
             <p className="mt-3 max-w-md text-[14px] leading-relaxed text-white/80">
-              Review, verify and publish the official information that the Sonali Finance Assistant uses to answer customers.
+              Review, verify and publish the information that the Sonali Finance Assistant uses to answer customers.
               Only approved content reaches the production index.
             </p>
             <p className="mt-10 text-[12px] text-white/60">Authorised bank personnel only. All actions are recorded in the audit log.</p>
