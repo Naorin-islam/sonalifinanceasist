@@ -29,17 +29,24 @@ def strip_think(text: str) -> str:
 class OllamaClient:
     def __init__(self, settings: Settings | None = None, client: httpx.AsyncClient | None = None):
         self.s = settings or get_settings()
-        self._client = client or httpx.AsyncClient(base_url=self.s.ollama_base_url,
-                                                   timeout=httpx.Timeout(self.s.llm_timeout_seconds, connect=5))
+        timeout = httpx.Timeout(self.s.llm_timeout_seconds, connect=5)
+        key = self.s.ollama_api_key.get_secret_value()
+        self._client = client or httpx.AsyncClient(base_url=self.s.ollama_base_url, timeout=timeout,
+                                                   headers={"Authorization": f"Bearer {key}"} if key else None)
+        # a separate client, so the key never reaches the embedding server
+        self._embed_client = self._client if client or not self.s.embedding_base_url else httpx.AsyncClient(
+            base_url=self.s.embedding_base_url, timeout=timeout)
         self._sem = asyncio.Semaphore(self.s.llm_max_concurrency)
 
     async def aclose(self):
         await self._client.aclose()
+        if self._embed_client is not self._client:
+            await self._embed_client.aclose()
 
     # ---------------- embeddings
     async def embed(self, texts: list[str]) -> list[list[float]]:
         try:
-            r = await self._client.post("/api/embed", json={"model": self.s.embedding_model, "input": texts,
+            r = await self._embed_client.post("/api/embed", json={"model": self.s.embedding_model, "input": texts,
                                                              "keep_alive": self.s.llm_keep_alive})
             r.raise_for_status()
         except httpx.HTTPError as e:
@@ -94,10 +101,12 @@ class OllamaClient:
 
     async def health(self) -> bool:
         try:
-            r = await self._client.get("/api/tags", timeout=3)
-            names = {m["name"] for m in r.json().get("models", [])}
-            want = {self.s.llm_model, self.s.embedding_model}
-            return all(any(n == w or n.startswith(w + ":") for n in names) for w in want)
+            for client, want in ((self._client, self.s.llm_model), (self._embed_client, self.s.embedding_model)):
+                r = await client.get("/api/tags", timeout=5)
+                r.raise_for_status()
+                if not any(m["name"] == want or m["name"].startswith(want + ":") for m in r.json()["models"]):
+                    return False
+            return True
         except Exception:
             return False
 

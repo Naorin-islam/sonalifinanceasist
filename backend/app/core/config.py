@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 Csv = Annotated[list[str], NoDecode]
@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection_alias: str = "sbl_kb"
     ollama_base_url: str = "http://localhost:11434"
+    ollama_api_key: SecretStr = SecretStr("")  # sent as a bearer token to ollama_base_url only
+    # where the embedding model runs, when it is not on the same server as the LLM; empty = ollama_base_url, no key sent
+    embedding_base_url: str = ""
 
     llm_model: str = "qwen3:8b"
     embedding_model: str = "bge-m3"

@@ -2,6 +2,12 @@
 
 Docker, WSL ba GPU lagbe na. Shob data `.local/` folder e thake (git e jay na).
 
+## Prothom bar (ekbar-i)
+
+1. Python 3.12, Node.js 22+, PostgreSQL 15+ ar Ollama install korun (link: [README](README.md#quick-start-on-windows)).
+2. `setup.bat` e double-click korun. `.env`, database, AI model ar bank er tottho shob nije toiri hobe.
+3. Majhe thamle message onujayi thik kore abar `setup.bat` chalan. Ja hoye gese ta abar korbe na.
+
 ## Protidin
 
 - **Chalu:** `start.bat` e double-click. Browser e chat khulbe: http://localhost:5173/
@@ -14,7 +20,7 @@ Docker, WSL ba GPU lagbe na. Shob data `.local/` folder e thake (git e jay na).
 
 | Ongsho | Kothay | Port |
 |---|---|---|
-| PostgreSQL 18 (project er nijer data folder) | `.local/pgdata` | 5433 |
+| PostgreSQL (project er nijer data folder) | `.local/pgdata` | 5433 |
 | Redis-lite (`scripts/windows/redis_lite.py`, memory te thake) | - | 6379 |
 | Qdrant | `.local/qdrant` | 6333 |
 | Ollama: `qwen2.5:3b` (uttor), `bge-m3` (search) | C drive er `.ollama` | 11434 |
@@ -31,7 +37,7 @@ Docker, WSL ba GPU lagbe na. Shob data `.local/` folder e thake (git e jay na).
 
 ## Data
 
-- `scripts/load_structured_data.py --approve admin`: repo r `data/structured` load kore (ekbar kora hoye gese).
+- `scripts/load_structured_data.py --approve admin`: repo r `data/structured` load kore (`setup.bat` eta nijei kore).
 - `scripts/collect.py --max-pages 45`: official website theke notun lekha ane; dashboard e approve korle chatbot use korbe.
 
 Script chalanor age PowerShell e: `$env:PYTHONUTF8 = '1'`, tarpor `.venv\Scripts\python.exe scripts\...`

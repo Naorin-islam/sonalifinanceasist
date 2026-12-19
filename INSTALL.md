@@ -4,7 +4,7 @@ Step-by-step instructions to run the Sonali Finance Assistant from a fresh clone
 copy-paste command with a check that tells you whether it worked, so a person or an automated agent can
 follow it top to bottom. Run all commands from the repository root unless a step says otherwise.
 
-Two ways to run it:
+On **Windows**, use `setup.bat` instead: see the [README](README.md#quick-start-on-windows). Two other ways to run it:
 
 - **A. Native development setup** (macOS or Linux): best for development and testing. Section 1 onwards.
 - **B. Docker Compose**: production-style stack behind an Nginx TLS proxy. Section 9.

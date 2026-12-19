@@ -1,5 +1,6 @@
 # Stops only the processes that start.ps1 started. Ollama and the installed PostgreSQL service keep running.
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
+. "$PSScriptRoot\common.ps1"
 $PidDir = "$Root\.local\pids"
 foreach ($n in 'frontend', 'backend', 'qdrant', 'redis') {
     $f = "$PidDir\$n.pid"
@@ -12,6 +13,5 @@ foreach ($n in 'frontend', 'backend', 'qdrant', 'redis') {
     }
     Remove-Item $f
 }
-$PgCtl = 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe'
-if (Test-Path "$Root\.local\pgdata\postmaster.pid") { & $PgCtl stop -D "$Root\.local\pgdata" -m fast | Out-Null; Write-Host '  postgres stopped' }
+if (Test-Path "$Root\.local\pgdata\postmaster.pid") { & "$(Get-PgBin "$Root\.local\pgdata")\pg_ctl.exe" stop -D "$Root\.local\pgdata" -m fast | Out-Null; Write-Host '  postgres stopped' }
 Write-Host 'Done.'

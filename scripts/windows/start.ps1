@@ -4,14 +4,14 @@ param([switch]$ServicesOnly, [switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
 $Local = "$Root\.local"; $Logs = "$Local\logs"; $PidDir = "$Local\pids"
+foreach ($f in "$Local\pgdata", "$Local\qdrant\qdrant.exe", "$Root\.venv", "$Root\.env") {
+    if (-not (Test-Path $f)) { throw 'The project is not set up yet. Run setup.bat first.' }
+}
 New-Item -ItemType Directory -Force $Logs, $PidDir | Out-Null
 $Py = "$Root\.venv\Scripts\python.exe"
 $env:PYTHONUTF8 = '1'   # Bangla files are UTF-8; Windows Python would otherwise use cp1252
 
-function Test-Port([int]$Port) {
-    $c = New-Object Net.Sockets.TcpClient
-    try { return $c.ConnectAsync('127.0.0.1', $Port).Wait(700) -and $c.Connected } catch { return $false } finally { $c.Close() }
-}
+. "$PSScriptRoot\common.ps1"
 function Start-Part([string]$Name, [int]$Port, [string]$Exe, [string]$Arguments, [string]$Dir, [int]$Wait = 60) {
     if (Test-Port $Port) { Write-Host "  $Name already running (port $Port)"; return }
     $p = Start-Process -FilePath $Exe -ArgumentList $Arguments -WorkingDirectory $Dir -WindowStyle Hidden -PassThru `
@@ -29,10 +29,9 @@ Write-Host 'Starting Sonali Finance Assistant...'
 # 1. PostgreSQL: the project's own data folder on port 5433 (the installed PostgreSQL service is not touched)
 if (Test-Port 5433) { Write-Host '  postgres already running (port 5433)' }
 else {
-    $PgCtl = Get-ChildItem 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe' -ErrorAction SilentlyContinue
-    if (-not $PgCtl) { throw 'PostgreSQL 18 was not found in C:\Program Files\PostgreSQL\18' }
+    $PgCtl = "$(Get-PgBin "$Local\pgdata")\pg_ctl.exe"
     $a = "start -w -D `"$Local\pgdata`" -l `"$Logs\postgres.log`" -o `"-p 5433 -c listen_addresses=127.0.0.1 -c shared_buffers=64MB -c max_connections=40`""
-    $p = Start-Process $PgCtl.FullName -ArgumentList $a -WindowStyle Hidden -PassThru
+    $p = Start-Process $PgCtl -ArgumentList $a -WindowStyle Hidden -PassThru
     for ($i = 0; $i -lt 60 -and -not (Test-Port 5433); $i++) { Start-Sleep 1 }
     if (-not (Test-Port 5433)) { throw "PostgreSQL did not start. See $Logs\postgres.log" }
     Write-Host '  postgres started (port 5433)'

@@ -2,3 +2,5 @@ pytest>=8.2
 pytest-asyncio>=0.23
 pip-audit>=2.7
 bandit>=1.7
+# in-memory Redis replacement used by scripts/windows/start.ps1
+fakeredis>=2.41; sys_platform == "win32"
